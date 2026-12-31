@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#061718">
+<title>滲透作用與質壁分離 · Allium cepa</title>
+<link rel="icon" href="assets/cell.svg" type="image/svg+xml">
+<link rel="stylesheet" href="viewers/cell.css"><link rel="preload" href="viewers/cell.js" as="script">
+</head>
+<body>
+<header>
+ <a class="brand" href="./">
+ <svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><path d="M2.5 20C3 12.5 7 9 15 7L30 3C39 1 43 5 43 12L43 25Q43 35 34 38L16 43Q2.5 46 2.5 33Z" stroke="#91dec5" stroke-width="1.85"/><path d="M8 21Q8 15 15 13L30 9Q37 7 37 14L37 25Q37 31 31 33L16 37Q8 39 8 32Z" stroke="#91dec5" stroke-width="1.1"/><path d="M12 25Q12 19 17 18L23 16Q29 14 29 20L29 24Q29 29 22 31L18 32Q12 34 12 29Z" fill="#ce426b"/><circle cx="32" cy="14.5" r="2.75" fill="#e4cf9d"/></svg>
+ <div><div class="kicker">BIOLOGY　/　04</div><h1 data-i="滲透作用與質壁分離|Osmosis & plasmolysis"></h1></div>
+ </a>
+ <nav id="tabs" aria-label="Views">
+ <button data-view="cell" data-icon="box" data-i="3D 模型|3D model"></button>
+ <button data-view="scope" data-icon="scope" data-i="顯微視野|Microscope"></button>
+ <button data-view="flow" data-icon="layers" data-i="跨膜特寫|Membrane"></button>
+ <button data-view="pair" data-icon="ery" data-i="紅血球|Red cells"></button>
+ <button data-view="plates" data-icon="compare" data-i="前後對照|Plates"></button>
+ </nav>
+ <div class="headbuttons">
+  <button id="labels" class="square" data-icon="eye" data-tip="隱藏提示 (H)|Hide hints (H)"></button>
+  <button id="language" class="square" lang="en">EN</button>
+  <button id="help" class="square" data-icon="help" data-tip="使用說明 (?)|Help (?)"></button>
+  <button id="full" class="square" data-icon="full" data-tip="全螢幕 (F)|Full screen (F)"></button>
+ </div>
+</header>
+<main>
+ <section id="studio" data-view="cell">
+  <div id="topline" class="stagebar">
+   <div class="parts" id="parts">
+    <button data-slice="cut" data-i="縱剖|Section"></button>
+    <button data-slice="cross" data-i="橫切|Cross"></button>
+    <button data-slice="whole" data-i="完整|Whole"></button>
+    <button data-slice="split" data-i="分層|Explode"></button>
+   </div>
+   <div class="caption forScope"><span data-i="模擬光學顯微鏡視野|Simulated light microscopy"></span></div>
+   <div class="caption forFlow"><span data-i="細胞膜　／　水通道蛋白剖面|Cell membrane　/　Cutaway water channels"></span></div>
+   <div class="forPair parts"><button data-pairview="pair" data-i="並排|Both"></button><button data-pairview="solo" data-i="單看紅血球|Red cell"></button></div>
+   <div class="caption forPlates"><span id="plateHead"></span></div>
+   <div class="push"></div>
+   <div class="compactBtns">
+    <button id="midCut" class="forCut" data-icon="target" data-i="中央|Centre" data-tip="切過中部|Cut at the centre"></button>
+    <button id="nucCut" class="forCut" data-i="跟隨細胞核|Track nucleus"></button>
+    <button id="spin" class="forCell" data-icon="spin" data-i="自轉|Spin" data-tip="自動旋轉|Auto-rotate"></button>
+    <button id="plan" class="forCell" data-icon="plane" data-i="俯視|Top" data-tip="切換至俯視角度|View from above"></button>
+    <button id="mark" class="forScope" data-icon="target" data-i="追蹤|Track"></button>
+    <button id="reset" class="forCellScope" data-icon="reset" data-i="重設視角|Reset" data-tip="回到原來視角 (R)|Reset view (R)"></button>
+    <button id="freeze" class="forFlow" data-icon="pause" data-i="暫停|Pause"></button>
+    <button class="forPair" id="pairSpin" data-icon="spin" data-tip="紅血球自轉|Rotate the red cell" data-i="自轉|Spin"></button>
+    <button class="forPair" id="pairReset" data-icon="reset" data-tip="重設兩個角度|Reset both views" data-i="重設視角|Reset"></button>
+    <button id="center" class="forPlates" data-icon="reset" data-i="置中|Centre"></button>
+   </div>
+  </div>
+  <div id="field" tabindex="0" role="group">
+   <canvas id="gl"></canvas>
+   <canvas id="optics"></canvas>
+   <div class="cover forCut" id="cutside">
+    <div id="cutPair"><span data-i="切面位置|Plane position"></span><span data-i="橫切面|Transverse section"></span></div>
+    <canvas id="cross"></canvas>
+    <div id="cutMsg"></div>
+    <div id="sectionKey">
+     <span class="key" style="--tone:#e3ca93" data-i="細胞壁|Wall"></span>
+     <span class="key" style="--tone:#56dfc0" data-i="細胞膜|Cell membrane"></span>
+     <span class="key" style="--tone:#e8356b" id="sapKey" data-i="液泡|Vacuole"></span>
+     <span class="key" style="--tone:#b798e2" id="nucKey" data-i="細胞核|Nucleus"></span>
+     <span class="key" style="--tone:#78b9c3" id="gapKey" data-i="外液|Solution"></span>
+    </div>
+   </div>
+   <div id="hero" class="cover" hidden><img draggable="false" id="heroImg" alt=""></div>
+   <div id="plates" class="cover" hidden>
+     <img id="rightImg" draggable="false" alt="">
+     <div class="cover" id="wipe"><img id="leftImg" draggable="false" alt=""></div>
+     <div id="before" class="floatTag" data-i="A　硬脹|A　Turgid"></div><div id="after" class="floatTag" data-i="B　質壁分離|B　Plasmolysed"></div>
+     <div id="divider"><span id="handle" data-icon="drag"></span></div>
+     <input type="range" id="shade" min="0" max="1000" value="500" step="1" data-tip="左右拖動比較|Drag to compare">
+   </div>
+   <div class="forPair cover" id="paired">
+    <div><b data-i="紅洋蔥表皮細胞|Onion epidermal cell"></b><span id="pairedA"></span></div>
+    <div><b data-i="人類紅血球|Human red blood cell"></b><span id="pairedB"></span></div></div>
+   <div id="annotation" class="cover">
+    <svg id="lines" class="cover" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+    <div id="labelsBox" class="cover"></div>
+   </div>
+   <div id="liquid" class="cover" hidden>
+    <button id="inset" data-tip="同步細胞狀態，按圖回到 3D 模型|Synchronous cell view. Click to see the full model."><img id="miniCell" alt="" draggable="false"></button>
+    <span class="floatTag env" data-i="細胞外液|Outside"></span>
+    <span class="floatTag int" data-i="細胞質|Cytoplasm"></span>
+    <span class="flowArrow" id="inArrow">↓</span><span class="flowArrow" id="outArrow">↑</span>
+   </div>
+   <div id="load" data-i="載入紅洋蔥模型…|Loading the cell…"></div>
+   <div id="lost" class="floatTag" hidden data-i="無法使用 WebGL 2，已切換至模擬顯微視野。|WebGL 2 is unavailable. Using the microscope view."></div>
+  </div>
+  <div id="footline" class="stagebar">
+    <div class="caption forCell" id="dragHint"></div>
+    <div id="cutGroup" class="forCut"><label for="offset" data-i="左端|Left"></label><input type="range" id="offset" min="-4.9" max="4.9" step=".01" value="0" data-tip="移動橫切面|Slide the cutting plane"><label for="offset" data-i="右端|Right"></label></div>
+    <div class="forScope focusgroup"><label for="focus" data-i="微調焦距|Focus"></label><input id="focus" type="range" min="-1" max="1" step=".025" value="0"></div>
+    <div class="forFlow caption legend"><span class="key" style="--tone:#68ccff" data-i="水|Water"></span><span class="key" style="--tone:#f6bd71" data-i="蔗糖|Sucrose"></span><span class="key" style="--tone:#e38ba1" data-i="胞內溶質|Cell solutes"></span><span class="key" style="--tone:#b2a4ec" data-i="水通道|Water channel"></span></div>
+    <div class="forPair caption" id="pairHint"></div>
+    <div class="forPlates caption" id="compareHint"></div>
+    <div class="push"></div>
+    <div class="forPair compactBtns">
+     <button id="pairSide" data-i="側視|Side" data-tip="紅血球側面|Red cell edge-on"></button>
+     <button id="pairAbove" data-i="俯視|Top" data-tip="紅血球俯視|Red cell from above"></button>
+    </div>
+    <div class="compactBtns forCellScope"><button data-icon="move" id="pan" class="square forCell" data-tip="平移模式|Pan mode"></button><button data-icon="minus" id="minus" class="square" data-tip="縮小|Zoom out"></button><button id="mag" data-tip="原來大小|Actual size">1.0×</button><button data-icon="plus" id="plus" class="square" data-tip="放大|Zoom in"></button></div>
+  </div>
+  <div class="forPair" id="pairRail">
+   <button class="action" id="pairPlay"></button><input type="range" id="pairTime" min="0" max="1000" step="1" value="0" data-tip="比較過程|Scrub through the comparison">
+   <span id="pairClock">0.0 s</span>
+   <button class="square" id="pairRepeat" data-icon="replay" data-tip="以新細胞重播|Restart with new cells"></button>
+  </div>
+  <div id="rail">
+   <button class="action" id="demo" data-icon="play" data-i="播放完整過程|Play full cycle"></button>
+   <div id="timeline">
+    <input id="scrub" type="range" data-tip="示範時間軸|Cycle timeline" min="0" max="24" step=".05" value="0">
+    <div id="stops">
+      <button data-time="0"><b>0<i> s</i></b><span data-i="起點|Start"></span></button>
+      <button data-time="2"><b>2<i> s</i></b><span data-i="換上濃蔗糖液|Add sucrose"></span></button>
+      <button data-time="10"><b>10<i> s</i></b><span data-i="觀察|Observe"></span></button>
+      <button data-time="14"><b>14<i> s</i></b><span data-i="換回蒸餾水|Add water"></span></button>
+      <button data-time="22"><b>22<i> s</i></b><span data-i="觀察|Observe"></span></button>
+    </div>
+   </div>
+   <div id="pace"><span id="cycleClock">— s</span><button id="speed" data-tip="改變示範速度|Change speed">1×</button></div>
+   <button class="square" id="replay" data-icon="replay" data-tip="由頭播放|Replay"></button>
+  </div>
+ </section>
+ <aside>
+  <div id="lab">
+   <div class="who">
+    <div class="specimen"><span data-i="紅洋蔥鱗葉表皮|Red onion epidermis"></span> <i>Allium cepa</i></div>
+    <div class="flex"><h2 id="state"></h2><span class="pill" id="tag"></span></div>
+    <p id="reason"></p>
+    <button id="back" data-icon="close" class="square" data-tip="關閉結構說明|Close detail" hidden></button>
+   </div>
+   <div class="settings">
+    <div class="flex"><label for="external" data-i="外液水勢|External water potential"></label><span class="num"><b id="ext"></b> <small>kPa</small></span></div>
+    <input type="range" min="-1200" max="0" step="10" value="-1200" id="external">
+    <div class="presets">
+    <button data-set="-1200" data-i="濃蔗糖液|Strong sucrose"></button>
+    <button data-set="-400" data-i="較稀蔗糖液|Dilute sucrose"></button>
+    <button data-set="0" data-i="蒸餾水|Distilled water"></button>
+    </div>
+   </div>
+   <div id="measure">
+    <div class="flex"><span data-i="細胞水勢|Cell water potential"></span><span class="num"><b id="inside"></b> <small>kPa</small></span></div>
+    <button id="components" class="flex" data-tip="了解溶質和壓力的影響|Solutes and pressure">
+     <span><span data-i="溶質勢|Solute"></span> <b id="solute"></b></span><span>+</span><span><span data-i="壓力勢|Pressure"></span> <b id="pressure"></b></span><span class="tinyInfo" data-icon="info"></span>
+    </button>
+   </div>
+   <div id="fluxBox">
+    <div class="flex"><span data-i="水的淨移動|Net water movement"></span><strong id="direction"></strong></div>
+    <div class="bars"><span data-i="進入|In"></span><div class="bar"><i id="inBar"></i></div><b id="inNum"></b></div>
+    <div class="bars"><span data-i="離開|Out"></span><div class="bar"><i id="outBar"></i></div><b id="outNum"></b></div>
+    <div class="fine" id="rateLabel" data-i="兩條色帶代表同一時段的相對穿膜量。|Relative crossings over equal time intervals."></div>
+   </div>
+   <div id="quiz" hidden><h3 data-i="觀察與推論|Look closely"></h3><p id="think"></p></div>
+   <div class="base"><button id="pause" class="plain" data-icon="pause" data-i="暫停變化|Freeze"></button><button id="basis" class="quiet" data-i="模型假設|Model limits"></button></div>
+  </div>
+    <div id="pairPanel" hidden>
+    <div class="specimen">4.3　/　4.4　<span data-i="兩種細胞|Two cell types"></span></div>
+    <h2 id="pairState"></h2>
+    <p id="pairDetail"></p>
+    <div class="pairBath">
+     <h3 data-i="改變外液|Choose a solution"></h3>
+     <div class="presets">
+      <button data-bath="-1" data-i="高滲液|Hypertonic"></button>
+      <button data-bath="0" data-i="等滲液|Isotonic"></button>
+      <button data-bath="1" data-i="蒸餾水|Distilled water"></button>
+     </div>
+     <p class="fine" data-i="每個情境都由另一對處於等滲液的細胞開始。比較各自的水勢差，兩圖放大率不同。|Each example starts with a fresh pair in their own isotonic solutions. The cells are shown at different scales."></p>
+    </div>
+    <div id="pairNotes">
+      <h3 data-i="紅洋蔥表皮細胞|Onion epidermal cell"></h3><p id="plantTip"></p>
+      <h3 data-i="人類紅血球|Human red blood cell"></h3><p id="redTip"></p>
+    </div>
+    <div id="pairQuiz" hidden>
+     <h3 data-i="預測結果|Predict the result"></h3>
+     <p data-i="比較兩種細胞最外層的結構。若水持續進入，哪一種細胞可以承受較大的內部壓力？|Compare the outer boundaries of the two cells. Which cell can withstand greater internal pressure as water enters?"></p>
+    </div>
+    <button id="pairInfo" class="plain" data-icon="info" data-i="三組預製玻片|Three prepared slides"></button>
+  </div>
+  <div id="gallery" hidden>
+   <div class="specimen">ALLIUM CEPA　 /　 <span data-i="渲染圖集|PLATES"></span></div>
+   <h2 id="plateTitle"></h2><p id="plateDesc"></p>
+   <section class="thumbs" id="thumbs"></section>
+   <button id="return" class="plain" data-icon="box" data-i="回到 3D 模型|Back to 3D"></button>
+  </div>
+ </aside>
+</main>
+<dialog id="modal">
+ <div class="modalhead"><h2 id="modtitle"></h2><button id="dismiss" class="square" data-icon="close" data-tip="關閉|Close"></button></div>
+ <article id="modbody"></article>
+</dialog>
+<noscript>請開啟 JavaScript。 Please enable JavaScript.</noscript>
+<script type="application/json" id="films">[]</script><script type="application/json" id="photos">["assets/plate-0.webp", "assets/onion.webp", "assets/plate-2.webp", "assets/plate-3.webp", "assets/plate-4.webp", "assets/plate-5.webp"]</script><div id="boot" data-page="cell" data-total="3368006"><img src="assets/cell.svg" alt=""><div id="bootText" role="status">正在載入模型…</div><progress value="0" max="1" aria-label="Loading"></progress><button type="button" hidden></button><a id="returnHome" href="./">返回首頁</a></div>
+ <script src="viewers/loader.js"></script>
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body></html>

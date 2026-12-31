@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="initial-scale=1,width=device-width,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>逐層觀察｜生物 04</title><link rel="icon" href="assets/cell.svg" type="image/svg+xml"><link rel="stylesheet" href="viewers/layers.css"><link rel="preload" href="viewers/layers.js" as="script"></head>
+<body>
+<header>
+ <a class="brand" href="./"><svg class="mark" viewBox="0 0 44 44"><path d="m22 4 19 9-19 9-19-9Z" fill="#8ae4c7" stroke="#8ae4c7"/><path d="m3 21 19 9 19-9M3 29l19 9 19-9"/></svg><div><small>BIOLOGY　/　04</small><strong data-t="逐層觀察|3D layers"></strong></div></a>
+ <nav id="subjects" aria-label="Models"></nav>
+ <div class="topActions"><button type="button" id="language">EN</button><button type="button" id="fullscreen" data-icon="full" data-h="全螢幕|Full screen"></button></div>
+</header>
+<main>
+ <section class="workspace">
+  <div id="stage">
+   <canvas id="model" tabindex="0" aria-label="3D"></canvas><img id="still" alt="" hidden>
+   <div id="loading" data-t="正在載入模型…|Loading the model…"></div>
+   <div class="views" id="views"></div>
+   <div id="tools">
+    <button id="spin" data-icon="spin" data-h="自動旋轉|Auto-rotate" aria-pressed="false"></button>
+    <button id="pan" data-icon="pan" data-h="平移|Pan" aria-pressed="false"></button>
+    <button id="minus" data-icon="minus" data-h="縮小|Zoom out"></button>
+    <button id="plus" data-icon="plus" data-h="放大|Zoom in"></button>
+    <button id="reset" data-icon="reset" data-h="重設角度及圖層|Reset view and layers"></button>
+   </div>
+   <div id="hint" data-t="拖動旋轉　·　雙指或滾輪縮放　·　按住 Shift 平移|Drag to turn　·　Pinch or scroll to zoom　·　Shift-drag to pan"></div>
+  </div>
+  <div id="player">
+   <div class="time"><button id="play" data-icon="play"></button><button id="prev" data-icon="prev" data-h="上一格|Previous frame"></button>
+    <input id="time" aria-label="Frame" type="range" min="1" step="1" max="240" value="1">
+    <button id="next" data-icon="next" data-h="下一格|Next frame"></button><output id="number"></output><button id="rate" aria-pressed="false" data-h="半速播放|Half speed">0.5×</button>
+   </div>
+   <div id="times"></div><div id="fixed"><span data-t="這個示範把所選結構固定。|The selected layers are held still in this model."></span><button id="backAll" data-t="顯示全部|Show all"></button></div>
+  </div>
+ </section>
+ <aside>
+  <div class="identity"><p id="folio"></p><h1 id="title"></h1><i id="latin"></i></div>
+  <div id="question"><strong data-t="觀察任務|Observe"></strong><p id="prompt"></p><button id="inspect"></button></div>
+  <div class="single">
+   <div class="rule"><h2 data-t="顯示結構|Visible structures"></h2><button id="show" data-t="顯示全部|Show all"></button></div>
+   <div id="list"></div>
+   <p class="tip" data-t="按名稱只看該項，再按一次恢復。用眼睛按鈕逐項顯示或隱藏。|Select a name to see it alone. Select again to restore. Toggle the eye to show or hide a layer."></p>
+  </div>
+  <p id="limits"></p>
+  <p id="fallback" data-t="這個裝置未能啟動 WebGL 2，現顯示 Blender 渲染圖。仍可切換三個模型。|WebGL 2 is unavailable. You can still switch between three Blender renders."></p>
+ </aside>
+</main>
+<noscript>請在支援 JavaScript 的瀏覽器中開啟。 Please use a browser with JavaScript.</noscript>
+<div id="boot" data-page="layers" data-total="5065128"><img src="assets/cell.svg" alt=""><div id="bootText" role="status">正在載入模型…</div><progress value="0" max="1" aria-label="Loading"></progress><button type="button" hidden></button><a id="returnHome" href="./">返回首頁</a></div>
+ <script src="viewers/loader.js"></script>
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body></html>

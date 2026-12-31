@@ -1,0 +1,342 @@
+<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>滲透作用與質壁分離｜生物 04</title><link rel="icon" type="image/svg+xml" href="assets/cell.svg"><meta name="theme-color" content="#071d1e">
+<meta name="description" content="轉動紅洋蔥細胞、紅血球與水通道模型，觀察細胞吸水、失水和質壁分離。互動活動、短片和觀察紙均可免費開啟。"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_HK"><meta property="og:title" content="滲透作用與質壁分離 ｜ 生物 04 · 3D">
+<meta property="og:description" content="轉動紅洋蔥細胞、紅血球與水通道模型，觀察細胞吸水、失水和質壁分離。互動活動、短片和觀察紙均可免費開啟。"><meta property="og:image" content="https://terrylou0523-glitch.github.io/biology-3d/assets/onion.webp"><meta property="og:image:alt" content="質壁分離的紅洋蔥表皮細胞三維剖面">
+<meta property="og:url" content="https://terrylou0523-glitch.github.io/biology-3d/"><link rel="canonical" href="https://terrylou0523-glitch.github.io/biology-3d/"><style>*{box-sizing:border-box}
+:root{font-family:"Helvetica Neue","PingFang TC",Arial,sans-serif;color:#0d312e;background:#f4f5f1;--muted:#455e57;--jade:#9fe9d0;--dark:#071d1e;--mint:#106f59;--hair:#cbd8d2;color-scheme:light}
+body{margin:0;line-height:1.48}button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{background:none;border:0;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #de8a30;outline-offset:4px}h1,h2,h3,p,figure{margin:0;text-wrap:pretty}img{display:block;max-width:100%}svg{width:1.25em;height:1.25em;flex:none;vertical-align:middle;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}i{font-family:Georgia,serif}html[lang=en] [lang=zh-HK],html[lang=zh-HK] [lang=en]{display:none}
+.wrap{width:min(1330px,90%);margin:auto}
+header{background:#071d1e;color:#edfff7}
+.top{border-bottom:1px solid #385050;display:flex;align-items:center;gap:14px;height:80px}
+.sign{width:43px}.sign svg{width:100%;height:auto}
+.brand,.small,figcaption,.serial{font-size:12px;font-weight:600;letter-spacing:.095em}.brand{font-size:13px}.small{color:#8fb6aa;font-weight:500}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:17px}
+#switch,.quiet{border:1px solid #446660;color:#bdeddd;display:inline-flex;align-items:center;gap:7px;border-radius:8px;min-height:36px;padding:0 14px;font-size:14px;font-weight:550}
+#switch:hover,.quiet:hover{color:white;background:#174038}
+.hero{display:grid;grid-template-columns:39.5% 60.5%;align-items:center;padding:38px 0 36px;position:relative}
+.intro{position:relative;z-index:1;padding-right:18px}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--jade);font-size:13px;font-weight:530;letter-spacing:.085em}.kicker:before{content:"";display:block;width:30px;height:1px;background:#75bea8}
+h1{letter-spacing:.015em;font-size:clamp(38px,3.78vw,56px);line-height:1.24;margin:17px 0 8px;font-weight:580}
+html[lang=en] h1{font:500 clamp(39px,4.1vw,63px)/1.01 Georgia,serif;letter-spacing:-.025em}
+.subtitle{display:block;font:italic 23px/1.32 Georgia,serif;color:#c9e0d7}
+html[lang=en] .subtitle{font:400 19px/1.32 "PingFang TC",sans-serif;letter-spacing:.12em;margin-top:17px}
+.intro p{font-size:clamp(15px,1.2vw,17px);line-height:1.76;max-width:26em;color:#bed2cb;margin:21px 0 26px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.main,.alt{font-size:16px;line-height:1.22;font-weight:590;padding:0 19px;min-height:51px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:10px}
+.main{background:#a1edd4;color:#052d25}.alt{border:1px solid #54776f;color:#d6f7ea}.main:hover{background:#cbfae8}.alt:hover{background:#153c3a}.main svg{width:21px;height:21px}
+.light{display:inline-flex;align-items:center;gap:7px;font-size:14px;padding:10px 0 0;color:#adcec4}.light:hover{color:white;text-decoration:underline;text-underline-offset:.32em}
+.heroImage{position:relative;margin:0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#061517;box-shadow:inset 0 0 0 1px #cafffa21,0 10px 35px #0001}
+.heroImage video{width:100%;height:100%;display:block;object-fit:cover}
+.figline{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;gap:14px;justify-content:space-between;padding:28px 19px 15px;color:#d3ede4;pointer-events:none;background:linear-gradient(transparent,#001212b5)}
+.figline i{font:italic 15px Georgia,serif}
+.loopButton{border:1px solid #a5d3c641;background:#001918c7;display:inline-flex;align-items:center;gap:7px;justify-content:center;border-radius:30px;padding:7px 13px;color:#d8f9ee;pointer-events:auto;font-weight:500;font-size:13px}
+.loopButton svg{width:16px}
+.loopButton:hover{background:#104b3e}
+.loopButton:not(.playing) .pause,.loopButton.playing .go{display:none}
+.figtext{font-size:12px;font-weight:500;letter-spacing:.05em;text-shadow:0 1px 4px #000}
+.subline{color:#a9c6bd;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:19px 0;border-top:1px solid #35504e}
+.shortcuts{display:flex;gap:15px;align-items:center}.key{display:inline-block;border:1px solid #47675e;border-radius:5px;color:#d8efe6;min-width:24px;padding:1px 5px;margin-right:6px;text-align:center;font-size:.9em}
+main{padding:38px 0 45px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5.5%}
+h2{font-size:23px;font-weight:610;letter-spacing:.01em;display:flex;align-items:center;gap:12px;margin:0 0 10px}
+h2 svg{width:24px;color:#1d6a58}.meta{margin-bottom:20px;font-size:14.5px;color:var(--muted)}
+.group{border-top:1px solid var(--hair)}
+.row{display:flex;align-items:center;gap:14px;padding:15px 1px;border-bottom:1px solid var(--hair);min-height:76px}.row:hover{color:#007c62}
+.row>svg:last-child{margin-left:auto;width:20px;color:#247261}
+.row>img,.specimen>img{height:59px;width:96px;object-fit:cover;border-radius:6px;background:#091e1d}
+.row strong{font-size:16.5px;display:block;font-weight:590}
+.row small{display:block;font-size:13px;color:#567066;margin-top:2px;letter-spacing:.012em}
+.format{font-size:12px;font-weight:600;letter-spacing:.06em;color:#145747;border-radius:5px;min-width:48px;text-align:center;padding:6px;border:1px solid #adcabe}
+
+
+
+
+
+
+
+details{border-top:1px solid var(--hair);padding:0;margin-top:32px}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:580;font-size:19px;color:#154639;padding:18px 0;gap:15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:23px;font-weight:400}
+details[open]>summary:after{content:"−"}
+.stills{display:grid;grid-template-columns:repeat(4,1fr);gap:21px}
+.stills img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:#162828}
+.stills span{display:inline-block;font-size:14px;margin-top:7px}
+.stills a:hover{color:#008267;text-decoration:underline}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:15px 32px}
+.track{display:flex;gap:14px;align-items:flex-start;font-size:15px;padding:8px 0;border-bottom:1px solid #dae3de}
+.track time{font-variant-numeric:tabular-nums;color:var(--mint);font-weight:600}
+.track:hover{color:#00634c}
+footer{border-top:1px solid #c3d3ca;color:var(--muted);padding:21px 0 37px;font-size:14px;line-height:1.64}
+footer p{max-width:74em}
+dialog{padding:0;background:#041214;color:white;border:0;border-radius:11px;width:min(95vw,1190px);max-height:97vh;overflow:auto}
+dialog::backdrop{background:#041717df;backdrop-filter:blur(11px)}
+.playerHead{padding:12px 17px;display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.playerHead button{display:inline-flex;align-items:center;gap:7px;border:1px solid #3c746c;padding:6px 13px;font-size:14px;border-radius:7px}
+dialog video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(97vh - 69px);object-fit:contain;background:#000}
+@media(max-width:1100px){.wrap{width:92%}.hero{grid-template-columns:42% 58%;padding:28px 0}.main,.alt{font-size:14px;padding:0 13px;min-height:45px}.intro p{font-size:14px;margin:13px 0 18px}.figline{padding:24px 12px 10px}.subtitle{font-size:20px}.figtext{font-size:11px}.row>img,.specimen>img{width:82px;height:52px}.row{gap:10px}}
+@media(max-width:875px){.subline{font-size:12px}.row>img,.specimen>img{width:74px;height:50px}.row strong{font-size:15px}.row small{font-size:12px}.figtext i{display:none}.stills{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.wrap{width:89%}.top{height:66px;gap:9px}.top .right{gap:8px}.top .small{display:none}.brand{font-size:12px}.sign{width:36px}.quiet{font-size:12px;padding:0 9px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:20px}.intro{padding:0}.intro .kicker{font-size:12px}h1,html[lang=en] h1{font-size:clamp(29px,6.65vw,39px);letter-spacing:.012em;margin:12px 0 7px}.subtitle{font-size:18px}.intro p{margin:12px 0 15px;max-width:39em}.main,.alt{flex:1 0 auto}.light{font-size:13px}.heroImage{border-radius:11px}.subline{display:block;line-height:1.6;padding:14px 0}.shortcuts{display:none}main{padding:28px 0}.grid2,.tracks{grid-template-columns:1fr;gap:26px}.tracks{gap:7px}.meta{margin-bottom:14px}.row>img,.specimen>img{width:85px}.row{gap:14px;padding:12px 1px}.stills{grid-template-columns:1fr 1fr;gap:15px}.stills span{font-size:13px}.figtext{font-size:10px}.loopButton{font-size:12px;padding:6px 10px;gap:5px}.loopButton svg{width:14px}.figline{gap:5px}.figline i{display:none}summary{font-size:16px}h2{font-size:21px}.tiny{display:none}}
+@media(max-width:390px){.brand{font-size:10.5px}.right .quiet{display:none}.intro h1{font-size:27px}.figtext{display:none}.figline{justify-content:flex-end}.actions{gap:8px}.actions a{padding:0 10px}.row>img,.specimen>img{width:66px;height:48px}.row small{font-size:11.6px}}
+
+@media(max-width:760px){.wide{display:none}}
+#counter{width:min(1170px,96vw);background:#061f21}#counterFrame{position:relative;width:100%;background:#000}
+#counterFrame video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:calc(96vh - 199px)}
+#counterFrame:after{position:absolute;top:50%;transform:translateY(-50%);left:3%;right:3%;content:"";pointer-events:none;border-top:1.5px dotted #e1f5e8b5;filter:drop-shadow(0 1px 1px #1119)}
+
+
+#counter .playerHead{padding:10px 17px}#counter .playerHead button{margin-left:10px}
+#counter .playerHead>div{margin-right:auto}
+#counter .cntControls{display:flex;align-items:center;flex-wrap:wrap;padding:10px 16px;gap:9px;font-size:14px}
+#counter .cntControls button{font-size:14px;min-width:39px;min-height:36px;padding:5px 11px;border:1px solid #426d65;color:#b9e8d8;border-radius:6px}
+#counter button[aria-pressed=true],#counter .cntControls button:hover{color:white;border-color:#85d5bd;background:#245449}
+#cntBar{min-width:88px;flex:1;accent-color:#89e0bf;cursor:pointer}
+#cntFrame{color:#b3d4c9;font-size:14px;font-variant-numeric:tabular-nums}
+#cntPlay:not(.playing) .pause,#cntPlay.playing .go{display:none}
+#counter .cntControls .remind{margin-left:auto;font-size:14px;color:#bdd8cc}
+html[lang=en] #counter .cntControls .remind{font-size:13px}
+@media(max-width:780px){#counter .cntControls{padding:6px 10px;gap:6px}#counter .cntControls .remind{width:100%;font-size:12px}#cntFrame{font-size:12px}#counter .cntControls button{padding:5px 8px}#counter .playerHead{font-size:14px;padding:7px 10px}#counter .playerHead button{font-size:12px;padding:6px 9px}}
+@media(max-width:480px){#cntFrame{order:-1;width:100%;text-align:center}#counter .playerHead button{margin-left:4px;padding:5px 7px}#counter .playerHead{font-size:13px}}
+
+.downloadpair{display:flex;align-items:center;gap:7px;margin-left:auto}
+.downloadpair a{font-size:12px;font-weight:600;color:#075943;border:1px solid #b4cfc2;background:#eff8f2;padding:7px 9px;border-radius:7px;white-space:nowrap;display:flex;gap:5px;align-items:center;justify-content:center}
+.downloadpair a:hover{color:#fff;background:#14644f;border-color:#14644f}
+.filepair:hover,.noteRow:hover{color:inherit}
+.filepair>div:nth-child(2){min-width:0}.filepair strong{line-height:1.35}
+@media(max-width:1120px) and (min-width:761px),(max-width:515px){.downloadpair{flex-direction:column;gap:5px}.downloadpair a{width:76px;padding:4px 6px;font-size:11.5px}.filepair{min-height:82px}.row.filepair{gap:10px}.filepair .specimen>img{width:77px;height:55px}}
+@media(max-width:370px){.filepair .specimen>img{width:57px;height:50px}.downloadpair a{width:65px}.filepair .specimen small{font-size:11px}}
+@media(max-width:760px){.quiet.tiny{display:none}}
+
+
+@media(max-width:660px){}
+/* A single-lane close-up uses the same native video pixels as the wide view. */
+#counter .playerHead{gap:8px}
+#counter .playerHead>div:first-child{white-space:nowrap}
+#counter .playerHead button{margin-left:0;min-height:34px}
+#counter .playerHead #laneChoose{display:flex;gap:5px;margin:0 14px 0 auto;align-items:center}
+#counter .playerHead #laneChoose button{font-size:13.5px;line-height:1.2;padding:6px 12px;color:#cef4e7}
+#counter .playerHead #laneChoose button[aria-pressed=true]{border-color:#a1dfc8;background:#a1dfc8;color:#082a25}
+#counter .playerHead #laneChoose #halfSpeed{margin-left:9px}
+#counterFrame{overflow:hidden;isolation:isolate;aspect-ratio:16/9;margin:0 auto;max-height:calc(96vh - 180px);max-height:calc(96dvh - 180px)}
+#counterFrame video{position:absolute;inset:0;width:100%;height:100%;max-height:none;transform-origin:center;object-fit:contain}
+#counterFrame:after{left:2%;right:2%;border:none;height:1.55px;background:repeating-linear-gradient(90deg,#fcfff4 0 6px,transparent 6px 11px);opacity:.88;filter:drop-shadow(0 1px 1px #000e)}
+#counterFrame[data-focus="-1"]{--pan:19.1%}
+#counterFrame[data-focus="1"]{--pan:-19.1%}
+#counterFrame:not([data-focus="0"]){--magnification:2.34;max-width:calc((96dvh - 180px)*2.53)}
+#counterFrame:not([data-focus="0"]) video{left:50%;right:auto;top:0;bottom:auto;height:100%;width:auto;min-width:0;max-width:none;aspect-ratio:16/9;transform:translateX(-50%) scale(var(--magnification)) translateX(var(--pan))}
+
+#counter .cntControls .remind{line-height:1.5}
+
+#cntFrame{white-space:nowrap}
+@media(max-width:780px){
+ #counter .playerHead{flex-wrap:wrap;gap:6px}
+ #counter .playerHead #laneChoose{flex-basis:100%;justify-content:center;order:4;margin:1px auto 0}
+ #counter .playerHead #laneChoose button{min-height:35px;padding:5px clamp(6px,2vw,13px);font-size:13px}
+ #counter .playerHead #laneChoose #halfSpeed{margin-left:5px}
+ #counterFrame{max-height:calc(96vh - 266px);max-height:calc(96dvh - 266px)}
+ #counterFrame:not([data-focus="0"]){aspect-ratio:5/4;--magnification:2.04;max-width:calc((96dvh - 266px)*2.16)}
+ 
+}
+@media(max-width:365px){
+ #counter .playerHead #laneChoose button{padding:5px 7px;font-size:12px}
+ #counter .cntControls button{min-width:32px;padding:5px 6px}
+ #counter .playerHead{font-size:12px;padding:7px;gap:5px}
+ #counter .playerHead button{font-size:12px;padding:4px 7px}
+ #counter .cntControls{gap:5px}
+ #cntBar{min-width:65px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #counter .playerHead{padding:4px 8px;gap:5px}
+ #counter .playerHead>div:first-child{display:none}
+ #counter .playerHead #laneChoose{margin:0 auto 0 0;flex-basis:auto;order:0}
+ #counter .playerHead #laneChoose button,#counter .playerHead button{min-height:30px;font-size:12px;padding:4px 9px}
+ #counterFrame,#counterFrame[data-focus]{aspect-ratio:16/9;max-height:calc(94vh - 126px);max-height:calc(94dvh - 126px)}
+ #counterFrame:not([data-focus="0"]){aspect-ratio:16/9;--magnification:3.08;max-width:calc((94dvh - 126px)*3.28)}
+ #counter .cntControls{padding:4px 10px;gap:7px;flex-wrap:nowrap}
+ #counter .cntControls .remind{font-size:11px;width:auto;line-height:1.3}
+ html[lang=en] #counter .cntControls .remind{font-size:11px}
+ #counter .cntControls button{min-height:30px;white-space:nowrap;padding:4px 7px;font-size:12px}
+ #cntFrame{min-width:65px}
+ 
+}
+
+.layersOpen{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:8px;background:#d8ede2;color:#0c5a4a;font-size:14px;line-height:1.3;white-space:nowrap;font-weight:600;min-height:34px}
+.layersOpen svg{width:17px;height:17px;stroke:currentColor;color:inherit}
+.layersOpen:hover{color:white;background:#176454}
+.specimen{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
+.specimen>img{flex:none}
+.specimen:hover strong{text-decoration:underline;text-underline-offset:4px;color:#006953}
+@media(max-width:1100px){.specimen{gap:10px}.layersOpen{padding:6px 10px;font-size:13px}}
+@media(max-width:380px){.specimen{gap:8px}.layersOpen{font-size:12px;gap:5px;padding:6px 8px}}
+
+
+
+#share{display:inline-flex;align-items:center;gap:8px;padding:0 13px;height:36px;font-size:14px;font-weight:540;color:#bdeddd;border:1px solid #446660;border-radius:8px}
+#share:hover{background:#174038;color:white}
+#qrBox{color:#0f3f35;background:#fff;width:min(91vw,67vh,540px);padding:22px 24px 0}
+.qrHead,.qrLink{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qrHead{font-size:18px}.qrHead button{width:36px;height:36px;padding:5px;border-radius:50%;background:#e9f5ef}
+#qrImage{width:min(100%,55vh);aspect-ratio:1;image-rendering:pixelated;margin:0 auto}
+.qrLink{font-size:14px;overflow-wrap:anywhere}
+.qrLink button{white-space:nowrap;color:#fff;background:#126f58;padding:8px 14px;border-radius:7px}
+.qrLink a:hover{text-decoration:underline}
+#copied{min-height:29px;color:#18765b;font-size:13px;padding:4px 0}
+.kits{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:18px;margin:25px 0 3px;color:#0c3a34}
+.kits h2{font-size:20px;margin:0 0 6px}
+.kits p,.kit div{color:#455e57;font-size:14px;line-height:1.5}
+.kit{padding:16px 18px;background:#e6eee8;border-radius:10px;display:flex;flex-direction:column;gap:5px}
+.kit:hover{background:#d5e9dc}
+.kit strong{font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}.kit strong small{color:#106f59;font-weight:550;font-size:13px;white-space:nowrap}
+@media(max-width:1000px){.kits{grid-template-columns:1fr 1fr}.kits>div{grid-column:1/-1}}
+@media(max-width:620px){.kits{grid-template-columns:1fr;gap:11px}.kit{padding:13px 16px}.kits>div{margin-bottom:4px}#share{width:38px;justify-content:center;padding:0}#share span{display:none}#qrBox{padding:14px 14px 0}.qrHead{font-size:16px}.qrLink{font-size:12px}.qrLink button{padding:7px 10px}}
+</style></head><body><header><div class="wrap"><div class="top"><span class="sign"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18C4 12 9 8 17 6L34 2Q44 1 44 13L44 29Q44 38 36 40L14 46Q4 47 4 37Z" stroke="#a9eacc" stroke-width="1.7"/><path d="M9 19Q10 13 18 11L32 8Q39 7 39 15V28Q38 34 32 35L15 40Q9 40 9 32Z" stroke="#75bba8" stroke-width="1.4"/><path d="M13 23Q13 18 21 16L25 15Q29 14 29 20V26Q29 31 24 32L17 34Q13 34 13 30Z" fill="#ba2654" stroke="#e9728a" stroke-width="1"/><circle cx="34" cy="17" r="3" fill="#d6b9e6" stroke="none"/></svg></span><div><div class="brand">S4 BIOLOGY　/　04</div><div class="small"><span lang="zh-HK">學生版　·　觀察活動</span><span lang="en">STUDENT EDITION</span></div></div><div class="right"><button type="button" id="share" aria-haspopup="dialog" aria-label="課堂二維碼" title="課堂二維碼"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 3h7v7h-7zM14 14h2v2h-2zM20 14v3m-6 2v2m4-1h3M6.5 6.5h.01m-.01 11h.01m11-11h.01"/></svg><span lang="zh-HK">二維碼</span><span lang="en">QR code</span></button><button id="switch" aria-label="English">EN</button></div></div><div class="hero"><div class="intro"><div class="kicker"><span lang="zh-HK">紅洋蔥表皮細胞　／　人類紅血球</span><span lang="en">RED ONION　/　HUMAN RED CELLS</span></div><h1><span lang="zh-HK">滲透作用<br class="wide">與質壁分離</span><span lang="en">Osmosis and<br>plasmolysis</span></h1><div class="subtitle"><span lang="zh-HK">Osmosis and plasmolysis</span><span lang="en">滲透作用與質壁分離</span></div><p><span lang="zh-HK">細胞失水後，哪一層向內縮？沿着細胞壁看一圈，再轉動模型，找出細胞膜和液泡的位置。</span><span lang="en">Which boundary moves as a cell loses water? Trace the cell wall, then turn the model to locate the cell membrane and vacuole.</span></p><div class="actions"><a class="main" href="Allium-Osmosis-HD.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12m9-5-9 5-9-5M8 4.3l8.7 5.1v4.2"/></svg><span lang="zh-HK">開啟 3D 互動版</span><span lang="en">Explore in 3D</span></a><a class="alt" href="Osmosis-74s.mp4" data-watch="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6a.7.7 0 0 1 1.1-.6l12 7.4a.7.7 0 0 1 0 1.2L7.1 20a.7.7 0 0 1-1.1-.6z"/></svg><span lang="zh-HK">播放 74 秒短片</span><span lang="en">Watch 74 s film</span></a></div><a class="light" href="Allium-Osmosis.html"><span lang="zh-HK">開啟輕量版</span><span lang="en">Open lite version</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 18 6M7.5 6H18v10.5"/></svg></a></div><figure class="heroImage"><video id="loop" muted playsinline loop preload="none" poster="assets/onion.webp" src="Osmosis-Loop.mp4" aria-label="Red onion epidermal cell"></video><div class="figline"><div class="figtext"><i>Allium cepa</i>　<span lang="zh-HK">紅洋蔥鱗葉表皮 · 縱剖</span><span lang="en">Epidermal cell · Longitudinal section</span></div><button class="loopButton" id="preview" aria-pressed="false"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6a.7.7 0 0 1 1.1-.6l12 7.4a.7.7 0 0 1 0 1.2L7.1 20a.7.7 0 0 1-1.1-.6z"/></svg> <span lang="zh-HK">預覽變化</span><span lang="en">Preview</span></span><span class="pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg> <span lang="zh-HK">暫停</span><span lang="en">Pause</span></span></button></div></figure></div><div class="subline"><div><span lang="zh-HK">用 Safari 或 Chrome 即可操作 3D 模型，毋須安裝 Blender。</span><span lang="en">Explore in Safari or Chrome. No Blender installation is needed.</span></div><div class="shortcuts"><span><span class="key">H</span><span lang="zh-HK">隱藏提示</span><span lang="en">Hide hints</span></span><span><span class="key">R</span><span lang="zh-HK">重設視角</span><span lang="en">Reset</span></span><span><span class="key">F</span><span lang="zh-HK">全螢幕</span><span lang="en">Full screen</span></span></div></div></div></header><main class="wrap"><div class="grid2"><section><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h3"/></svg><span lang="zh-HK">課堂活動</span><span lang="en">In class</span></h2><p class="meta"><span lang="zh-HK">先收起提示，觀察結構，再用水勢解釋。</span><span lang="en">Hide the hints, compare structures and explain the result.</span></p><div class="group"><a class="row" href="Observation-TC.pdf"><div class="format">PDF</div><div><strong>繁體中文 · 觀察紙</strong><small><span lang="zh-HK">A4 單頁　／　3 項觀察活動</span><span lang="en">One A4 page · Traditional Chinese</span></small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 18 6M7.5 6H18v10.5"/></svg></a><a class="row" href="Observation-EN.pdf"><div class="format">PDF</div><div><strong>Observation sheet</strong><small><span lang="zh-HK">A4 單頁　／　英文版</span><span lang="en">One A4 page · English</span></small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 18 6M7.5 6H18v10.5"/></svg></a><a id="countOpen" class="row" href="Water-Channels.mp4"><img alt="" loading="lazy" src="assets/thumb-c109f50a.webp"><div><strong><span lang="zh-HK">跨膜點算</span><span lang="en">Count crossings</span></strong><small><span lang="zh-HK">3 段慢鏡　／　逐格點算水分子</span><span lang="en">Three sequences · Count water molecules</span></small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 18 6M7.5 6H18v10.5"/></svg></a><a class="row" href="Osmosis-Loop.mp4"><div class="format">MP4</div><div><strong><span lang="zh-HK">無字循環片段</span><span lang="en">Unlabelled loop</span></strong><small><span lang="zh-HK">14 秒　／　適合投影及課堂提問</span><span lang="en">14 seconds · For class discussion</span></small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 18 6M7.5 6H18v10.5"/></svg></a></div></section><section><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12m9-5-9 5-9-5M8 4.3l8.7 5.1v4.2"/></svg><span lang="zh-HK">立體模型</span><span lang="en">3D models</span><a class="layersOpen" href="Explore-3D.html"><span lang="zh-HK">逐層觀察</span><span lang="en">3D layers</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></h2><p class="meta"><span lang="zh-HK">按圖轉動或隱藏結構。USDZ 是靜態檔，GLB 有動畫。</span><span lang="en">Select an image to rotate or hide parts. USDZ is static. GLB includes motion.</span></p><div class="group"><div class="row filepair"><a class="specimen" href="Explore-3D.html#onion"><img alt="" loading="lazy" src="assets/thumb-3cbdb125.webp"><div><strong><span lang="zh-HK">紅洋蔥</span><span lang="en">Red onion</span></strong><small><span lang="zh-HK">硬脹與質壁分離</span><span lang="en">Turgor and plasmolysis</span></small></div></a><div class="downloadpair"><a href="Allium-Pair.usdz" download aria-label="Red onion USDZ">USDZ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="Allium-Osmosis.glb" download aria-label="Red onion GLB">GLB <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div><div class="row filepair"><a class="specimen" href="Explore-3D.html#red"><img alt="" loading="lazy" src="assets/thumb-06b69bcc.webp"><div><strong><span lang="zh-HK">人類紅血球</span><span lang="en">Human red cells</span></strong><small><span lang="zh-HK">三種形態，停在溶血前</span><span lang="en">Three shapes · Before lysis</span></small></div></a><div class="downloadpair"><a href="Erythrocytes-Trio.usdz" download aria-label="Human red cells USDZ">USDZ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="Erythrocytes-Trio.glb" download aria-label="Human red cells GLB">GLB <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div><div class="row filepair"><a class="specimen" href="Explore-3D.html#channels"><img alt="" loading="lazy" src="assets/thumb-f7e740f3.webp"><div><strong><span lang="zh-HK">細胞膜與水通道</span><span lang="en">Water channels</span></strong><small><span lang="zh-HK">磷脂雙層與兩條通道</span><span lang="en">Bilayer and two channels</span></small></div></a><div class="downloadpair"><a href="Water-Channels.usdz" download aria-label="Water channels USDZ">USDZ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="Water-Channels.glb" download aria-label="Water channels GLB">GLB <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div><div class="row noteRow"><div class="format">Mac</div><div><strong><span lang="zh-HK">用 Finder 預覽</span><span lang="en">Preview in Finder</span></strong><small><span lang="zh-HK">選取 USDZ 檔後按空白鍵，再拖動旋轉。</span><span lang="en">Select a USDZ file, press Space and drag to rotate.</span></small></div></div></div></section></div><details><summary><span lang="zh-HK">短片逐句字幕 · 按句跳播</span><span lang="en">Film transcript · Select a line to play</span></summary><div class="tracks"><a class="track" href="Osmosis-74s.mp4#t=0" data-watch="0"><time>0:00</time><span lang="zh-HK">滲透作用與質壁分離</span><span lang="en">Osmosis and plasmolysis</span></a><a class="track" href="Osmosis-74s.mp4#t=5" data-watch="5"><time>0:05</time><span lang="zh-HK">紅紫色區域縮小了。細胞壁也縮小了嗎？</span><span lang="en">The pigmented region shrinks. Does the cell wall shrink too?</span></a><a class="track" href="Osmosis-74s.mp4#t=11" data-watch="11"><time>0:11</time><span lang="zh-HK">細胞在蒸餾水中硬脹。液泡內的花青素呈紅紫色。</span><span lang="en">The cell is turgid in distilled water. Anthocyanin colours the vacuole.</span></a><a class="track" href="Osmosis-74s.mp4#t=17" data-watch="17"><time>0:17</time><span lang="zh-HK">換上濃蔗糖液，外液的水勢比細胞內低。</span><span lang="en">The concentrated sucrose solution has a lower water potential than the cell.</span></a><a class="track" href="Osmosis-74s.mp4#t=23" data-watch="23"><time>0:23</time><span lang="zh-HK">水經滲透作用淨移出細胞，膨壓下降。</span><span lang="en">Net water loss by osmosis reduces turgor pressure.</span></a><a class="track" href="Osmosis-74s.mp4#t=26.25" data-watch="26.25"><time>0:26</time><span lang="zh-HK">液泡縮小，細胞膜隨原生質體退離細胞壁。</span><span lang="en">The vacuole shrinks. The cell membrane pulls away from the wall.</span></a><a class="track" href="Osmosis-74s.mp4#t=30" data-watch="30"><time>0:30</time><span lang="zh-HK">外液能通過細胞壁，填滿細胞壁和細胞膜之間的空隙。</span><span lang="en">External solution passes through the wall and fills the gap.</span></a><a class="track" href="Osmosis-74s.mp4#t=36" data-watch="36"><time>0:36</time><span lang="zh-HK">內外水勢相等時，水分子仍以相同速率進出細胞。</span><span lang="en">At equal water potentials, water still crosses both ways at equal rates.</span></a><a class="track" href="Osmosis-74s.mp4#t=42" data-watch="42"><time>0:42</time><span lang="zh-HK">換回蒸餾水，外液水勢較高，水淨移入細胞。</span><span lang="en">In distilled water, water potential is higher outside. Net movement is inward.</span></a><a class="track" href="Osmosis-74s.mp4#t=48" data-watch="48"><time>0:48</time><span lang="zh-HK">活細胞吸水，液泡增大，細胞膜重新緊貼細胞壁。</span><span lang="en">The living cell takes up water. The vacuole expands and the membrane returns to the wall.</span></a><a class="track" href="Osmosis-74s.mp4#t=55" data-watch="55"><time>0:55</time><span lang="zh-HK">同樣失水，植物細胞出現質壁分離，紅血球則皺縮。</span><span lang="en">Both lose water. The plant cell plasmolyses and the red blood cell shrivels.</span></a><a class="track" href="Osmosis-74s.mp4#t=61" data-watch="61"><time>1:01</time><span lang="zh-HK">換一對細胞放入蒸餾水。植物細胞有細胞壁支撐。</span><span lang="en">A fresh pair enters distilled water. The wall supports the plant cell.</span></a><a class="track" href="Osmosis-74s.mp4#t=64.5" data-watch="64.5"><time>1:04</time><span lang="zh-HK">紅血球沒有細胞壁，部分會破裂並釋出血紅蛋白。</span><span lang="en">Red blood cells lack a wall. Some burst and release haemoglobin.</span></a><a class="track" href="Osmosis-74s.mp4#t=68" data-watch="68"><time>1:08</time><span lang="zh-HK">水分子的淨移動為零，代表沒有水穿膜嗎？</span><span lang="en">If there is no net movement of water, does water still cross the membrane?</span></a></div></details><section class="kits" id="offline"><div><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span lang="zh-HK">下載離線版</span><span lang="en">Use offline</span></h2><p><span lang="zh-HK">解壓縮後，用瀏覽器開啟 Start.html。</span><span lang="en">Unzip the folder and open Start.html in your browser.</span></p></div><a class="kit" href="https://github.com/terrylou0523-glitch/biology-3d/releases/download/ch04-v1.0/Ch04-Student-Compact.zip"><strong><span lang="zh-HK">精簡版</span><span lang="en">Compact kit</span><small>ZIP · 18 MB</small></strong><div><span lang="zh-HK">輕量互動版、逐層觀察及兩份觀察紙</span><span lang="en">Lite activity, 3D layers and worksheets</span></div></a><a class="kit" href="https://github.com/terrylou0523-glitch/biology-3d/releases/download/ch04-v1.0/Ch04-Student.zip"><strong><span lang="zh-HK">完整版</span><span lang="en">Full kit</span><small>ZIP · 111 MB</small></strong><div><span lang="zh-HK">另附高清互動版、影片和模型檔</span><span lang="en">Includes HD, films and model files</span></div></a></section></main><footer class="wrap"><p><span lang="zh-HK">本套教材使用放大的 3D 教學模型與模擬顯微視野。兩種細胞的放大率不同，膜厚度、顏色、水勢數值及時間均經簡化。即時 3D 操作需要 WebGL&nbsp;2，裝置不支援時可看靜態圖或播放短片。</span><span lang="en">The 3D teaching models and microscope views are simulations. The two cell types are shown at different scales. Membrane thickness, colours, water potentials and timing are illustrative. Rotation, the membrane view and red cell comparison require WebGL&nbsp;2. The film works independently.</span></p></footer><dialog id="qrBox" aria-labelledby="qrTitle"><div class="qrHead"><strong id="qrTitle"><span lang="zh-HK">掃描開啟學生版</span><span lang="en">Scan to open the activity</span></strong><button id="qrClose" type="button" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><img id="qrImage" alt=""><div class="qrLink"><a id="linkText"></a><button type="button" id="copyLink"><span lang="zh-HK">複製連結</span><span lang="en">Copy link</span></button></div><div id="copied" aria-live="polite"></div></dialog><dialog id="player" aria-label="Osmosis and plasmolysis"><div class="playerHead"><div><span lang="zh-HK">滲透作用與質壁分離</span><span lang="en">Osmosis and plasmolysis</span></div><button id="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg><span lang="zh-HK">關閉</span><span lang="en">Close</span></button></div><video id="film" controls playsinline preload="none" src="Osmosis-74s.mp4"></video></dialog><dialog id="counter" aria-label="Water channels"><div class="playerHead"><div><span lang="zh-HK">跨膜點算</span><span lang="en">Count crossings</span></div><div id="laneChoose"><button data-lane="0" aria-pressed="true"><span lang="zh-HK">全景</span><span lang="en">Both</span></button><button data-lane="-1" aria-pressed="false"><span lang="zh-HK">左通道</span><span lang="en">Left</span></button><button data-lane="1" aria-pressed="false"><span lang="zh-HK">右通道</span><span lang="en">Right</span></button><button id="halfSpeed" aria-pressed="false" aria-label="0.5×"><span lang="zh-HK">半速</span><span lang="en">0.5×</span></button></div><button id="countClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg><span lang="zh-HK">關閉</span><span lang="en">Close</span></button></div><div id="counterFrame" data-focus="0"><video id="countFilm" preload="none" playsinline muted src="Water-Channels.mp4"></video></div><div class="cntControls"><button id="cntPlay"><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6a.7.7 0 0 1 1.1-.6l12 7.4a.7.7 0 0 1 0 1.2L7.1 20a.7.7 0 0 1-1.1-.6z"/></svg> <span lang="zh-HK">播放</span><span lang="en">Play</span></span><span class="pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg> <span lang="zh-HK">暫停</span><span lang="en">Pause</span></span></button><button id="cntBack" aria-label="Previous frame">−1</button><input type="range" id="cntBar" aria-label="Frame" min="1" max="240" step="1" value="1"><button id="cntNext" aria-label="Next frame">+1</button><span id="cntFrame">001 / 240</span></div><div class="cntControls"><button data-section="0"><span lang="zh-HK">第 1 段</span><span lang="en">Part 1</span></button><button data-section="1"><span lang="zh-HK">第 2 段</span><span lang="en">Part 2</span></button><button data-section="2"><span lang="zh-HK">第 3 段</span><span lang="en">Part 3</span></button><span class="remind"><span lang="zh-HK">每段 80 格。數藍色中心越過虛線的次數，向下是進入，向上是離開。</span><span lang="en">80 frames per part. Count blue centres crossing the dashed line. Down is in. Up is out.</span></span></div></dialog><script>const by=id=>document.getElementById(id)
+function updateLinks(en){
+ for(const a of document.querySelectorAll('a[href]')){
+  let [f,fragment='']=a.getAttribute('href').split('#')
+  if(!f.endsWith('.html'))continue
+  const key=f.endsWith('Explore-3D.html')?fragment.replace(/^en-?/,''):''
+  const parts=[en?'en':'',key].filter(Boolean)
+  a.setAttribute('href',f+(parts.length?'#'+parts.join('-'):''))
+ }
+}
+by('switch').addEventListener('click',()=>{
+ const en=document.documentElement.lang!=='en'
+ document.documentElement.lang=en?'en':'zh-HK';by('switch').textContent=en?'繁':'EN'
+ by('switch').setAttribute('aria-label',en?'繁體中文':'English')
+ updateLinks(en);document.title=en?'Osmosis and plasmolysis | Biology 04':'滲透作用與質壁分離｜生物 04'
+})
+function prepareShare(){
+ const en=document.documentElement.lang==='en',title=en?'Class QR code':'課堂二維碼',link='https://terrylou0523-glitch.github.io/biology-3d/'+(en?'#en':'')
+ by('share').setAttribute('aria-label',title);by('share').title=title
+ by('qrClose').setAttribute('aria-label',en?'Close':'關閉')
+ by('linkText').href=link;by('linkText').textContent=link.replace('https://','')
+ by('qrImage').alt=title;by('qrImage').src='assets/qr-'+(en?'en':'tc')+'.png'
+ by('copied').textContent=''
+}
+by('share').addEventListener('click',()=>{prepareShare();by('qrBox').showModal()})
+by('qrClose').addEventListener('click',()=>by('qrBox').close())
+by('qrBox').addEventListener('click',e=>{if(e.target===by('qrBox'))by('qrBox').close()})
+by('copyLink').addEventListener('click',async()=>{
+ const en=document.documentElement.lang==='en'
+ try{
+  await navigator.clipboard.writeText(by('linkText').href)
+  by('copied').textContent=en?'Link copied':'已複製連結'
+ }catch{
+  const r=document.createRange();r.selectNodeContents(by('linkText'));const s=getSelection();s.removeAllRanges();s.addRange(r)
+  by('copied').textContent=en?'Copy the selected link.':'請複製已選取的連結。'
+ }
+})
+by('switch').addEventListener('click',()=>{
+ const en=document.documentElement.lang==='en'
+ history.replaceState(null,'',location.pathname+location.search+(en?'#en':''))
+ prepareShare()
+})
+if(location.hash==='#en')by('switch').click()
+else prepareShare()
+window.addEventListener('hashchange',()=>{if((location.hash==='#en')!==(document.documentElement.lang==='en'))by('switch').click()})
+
+const loop=by('loop'),loopBtn=by('preview'),player=by('player'),film=by('film')
+function updatePreview(){
+ loopBtn.classList.toggle('playing',!loop.paused);loopBtn.setAttribute('aria-pressed',String(!loop.paused))
+}
+loopBtn.addEventListener('click',()=>loop.paused?loop.play().catch(()=>location.assign(loop.src)):loop.pause())
+loop.addEventListener('play',updatePreview);loop.addEventListener('pause',updatePreview)
+for(let a of document.querySelectorAll('[data-watch]')){
+ a.addEventListener('click',ev=>{
+  if(ev.metaKey||ev.ctrlKey||ev.shiftKey||!player.showModal)return
+  ev.preventDefault();loop.pause()
+  const at=Number(a.dataset.watch)
+  player.showModal()
+  if(film.readyState>=1)film.currentTime=at
+  else film.addEventListener('loadedmetadata',()=>film.currentTime=at,{once:true})
+  film.play().catch(()=>{if(player.open&&film.error)location.assign(film.src)})
+ })
+}
+function closeFilm(){film.pause();player.close()}
+by('close').addEventListener('click',closeFilm)
+player.addEventListener('click',e=>{if(e.target===player)closeFilm()})
+player.addEventListener('cancel',()=>film.pause())
+player.addEventListener('close',()=>{if(!player.open)film.pause()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){film.pause();loop.pause()}})
+
+// Chaptered, frame-accurate inspection of a Blender film. One pose lasts 3 encoded frames.
+const counting=by('counter'),countFilm=by('countFilm'),cntPlay=by('cntPlay'),bar=by('cntBar'),jump=[...document.querySelectorAll('[data-section]')]
+const frameArea=by('counterFrame'),lanes=[...document.querySelectorAll('[data-lane]')]
+const clampFrame=f=>Math.max(1,Math.min(240,Math.round(f)))
+const frameAt=()=>clampFrame(Math.floor(countFilm.currentTime*10+.00001)+1)
+let until=0,lane=0,loopId=0
+function updateCounter(){
+ const f=frameAt(),part=Math.floor((f-1)/80)
+ if(until&&f>until){
+  const stop=until;until=0;countFilm.pause();countFilm.currentTime=(stop-.5)/10
+  return
+ }
+ bar.value=f
+ by('cntFrame').textContent=String(f).padStart(3,'0')+' / 240'
+ cntPlay.classList.toggle('playing',!countFilm.paused)
+ for(let x of jump)x.setAttribute('aria-pressed',String(Number(x.dataset.section)===part))
+ 
+}
+// The preview moves the viewing window only. The animation and timing stay unchanged.
+function selectLane(v){
+ lane=v;frameArea.dataset.focus=String(lane)
+ for(let node of lanes)node.setAttribute('aria-pressed',String(+node.dataset.lane===lane))
+ updateCounter()
+}
+for(let node of lanes)node.addEventListener('click',()=>selectLane(+node.dataset.lane))
+function speed(slow){
+ countFilm.defaultPlaybackRate=countFilm.playbackRate=slow?.5:1
+ by('halfSpeed').setAttribute('aria-pressed',String(slow))
+}
+by('halfSpeed').addEventListener('click',()=>speed(countFilm.playbackRate!==.5))
+let nextRequested=null
+function performCue(){
+ if(!nextRequested||!counting.open||!countFilm.readyState)return
+ let {goal,run}=nextRequested;nextRequested=null
+ countFilm.currentTime=(goal-.5)/10
+ if(run){until=Math.ceil(goal/80)*80;countFilm.play().catch(()=>{})}
+ updateCounter()
+}
+function cueCount(fr,run=false){
+ countFilm.pause();until=0
+ nextRequested={goal:clampFrame(fr),run}
+ if(countFilm.readyState)performCue()
+ else if(countFilm.networkState!==2)countFilm.load()
+}
+countFilm.addEventListener('loadedmetadata',performCue)
+by('countOpen').addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||!counting.showModal)return
+ e.preventDefault();loop.pause();counting.showModal()
+ 
+ speed(false);selectLane(0);cueCount(1,false)
+})
+function stopCount(){until=0;nextRequested=null;countFilm.pause()}
+function closeCount(){stopCount();counting.close()}
+by('countClose').addEventListener('click',closeCount)
+counting.addEventListener('click',e=>{if(e.target===counting)closeCount()})
+counting.addEventListener('cancel',stopCount)
+counting.addEventListener('close',()=>{if(!counting.open)stopCount()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)countFilm.pause()})
+for(const x of jump)x.addEventListener('click',()=>cueCount(+x.dataset.section*80+1,true))
+cntPlay.addEventListener('click',()=>{
+ if(countFilm.paused){
+  if(!countFilm.readyState){nextRequested=null;until=0}
+  if(frameAt()>=240){until=0;countFilm.currentTime=.025}
+  countFilm.play().catch(()=>{})
+ } else countFilm.pause()
+})
+bar.addEventListener('input',()=>cueCount(+bar.value))
+by('cntBack').addEventListener('click',()=>cueCount(frameAt()-1))
+by('cntNext').addEventListener('click',()=>cueCount(frameAt()+1))
+for(const k of ['play','pause','ended','seeked','timeupdate'])countFilm.addEventListener(k,updateCounter)
+counting.addEventListener('keydown',e=>{
+ if(e.target===bar)return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();cueCount(frameAt()+(e.key==='ArrowLeft'?-1:1))}
+})
+function runClock(){
+ loopId=0
+ if(counting.open&&!countFilm.paused){updateCounter();if(!countFilm.paused)loopId=requestAnimationFrame(runClock)}
+}
+countFilm.addEventListener('play',()=>{if(!loopId)loopId=requestAnimationFrame(runClock)})
+
+</script></body></html>
